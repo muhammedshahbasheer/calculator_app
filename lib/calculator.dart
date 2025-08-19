@@ -13,6 +13,7 @@ class _calculatorpageState extends State<calculatorpage> {
   String operator = '';
   double num1 = 0;
   double num2 = 0;
+  String expression = '';
   void buttonpressed(String value) {
     setState(() {
       if (value == 'c') {
@@ -22,9 +23,11 @@ class _calculatorpageState extends State<calculatorpage> {
         num2 = 0;
         operator = '';
         result = '';
+        expression = '';
       } else if (value == '+' || value == '-' || value == '÷' || value == '*') {
         operator = value;
         num1 = double.tryParse(input) ?? 0;
+        expression = input + operator;
         input = '';
       } else if (value == '=') {
         num2 = double.tryParse(input) ?? 0;
@@ -37,9 +40,11 @@ class _calculatorpageState extends State<calculatorpage> {
         } else if (operator == '*') {
           result = (num1 * num2).toString();
         }
+        expression = expression + input;
         input = result;
       } else {
         input += value;
+        //   expression+=value;
       }
     });
   }
@@ -61,18 +66,38 @@ class _calculatorpageState extends State<calculatorpage> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
-        leading: Icon(Icons.menu, color: Colors.orange),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.menu, color: Colors.amber),
+        ),
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
+          // Align(
+          //   alignment: Alignment.bottomRight,
+          //   child: Text(expression, style: TextStyle(color: Colors.grey)),
+          // ),
           SizedBox(
-            height: 100,
+            // height: 100,
             child: Align(
               alignment: Alignment.bottomRight,
-              child: Text(
-                input,
-                style: TextStyle(color: Colors.white, fontSize: 50),
+              child: Column(
+                children: [
+                  Text(
+                    result.isNotEmpty ? expression : '',
+                    style: const TextStyle(color: Colors.grey, fontSize: 15),
+                  ),
+
+                  Text(
+                    result.isNotEmpty
+                        ? result
+                        : (input.isEmpty ? expression : expression + input),
+                    style: const TextStyle(color: Colors.white, fontSize: 50),
+                  ),
+                ],
               ),
             ),
           ),
